@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacked By nigtraider</title>
+    <style>
+        /* TUVAL (MATRIX) ARKA PLAN */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* ÜST MENÜ (HEADER) */
+        .top-header {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+            position: relative;
+            z-index: 100;
+        }
+
+        /* ÜÇ ÇİZGİ VE YAZI KISMI */
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* İkon ve yazı arası boşluk */
+            cursor: pointer;
+        }
+
+        .hamburger {
+            font-size: 28px;
+            color: #fff;
+            user-select: none;
+            transition: 0.3s;
+        }
+
+        .menu-left:hover .hamburger {
+            color: #aaa;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px rgba(255,255,255,0.4);
+        }
+
+        /* SAĞ ÜSTTEKİ PROFİL FOTOĞRAFI */
+        .header-profile {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            filter: none;
+        }
+
+        /* AÇILIR MENÜ (MIRROR KISMI) */
+        .dropdown-menu {
+            display: none;
+            width: 100%;
+            max-width: 650px;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 2px solid #fff;
+            padding: 15px 20px;
+            box-sizing: border-box;
+            text-align: left;
+            position: absolute;
+            top: 73px;
+            z-index: 99;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px dashed #333;
+            transition: 0.3s;
+        }
+
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a:hover {
+            color: #fff;
+            padding-left: 10px;
+        }
+
+        /* ANA İÇERİK KUTUSU */
+        .hacker-box {
+            background-color: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(8px); 
+            -webkit-backdrop-filter: blur(8px);
+            padding: 30px 25px;
+            border-radius: 10px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 30px; 
+            margin-bottom: 50px;
+        }
+
+        .hacked-title {
+            color: #aaaaaa;
+            font-size: 32px;
+            font-weight: normal;
+            letter-spacing: 3px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .target-domain {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 5px 0 15px 0;
+            letter-spacing: 1px;
+            word-break: break-all;
+        }
+
+        .hacked-name {
+            color: #ffffff;
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: glitch 1.5s linear infinite;
+            text-shadow: 2px 2px 0px #555, -2px -2px 0px #222;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px,0) skew(0deg); }
+            4%, 60% { transform: translate(-2px,0) skew(0deg); }
+            62% { transform: translate(0,0) skew(2deg); }
+        }
+
+        /* NİGTRAİDER ALTINDAKİ RENKLİ LOGO */
+        .team-logo-container {
+            margin: 15px 0 25px 0;
+        }
+
+        .team-logo {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            /* Grayscale (siyah-beyaz) filtresi kaldırıldı, sadece parlama efekti kaldı */
+            filter: drop-shadow(0px 0px 15px rgba(255,255,255,0.3)); 
+        }
+
+        /* BİLGİ LİSTESİ */
+        .info-list {
+            text-align: left;
+            font-size: 14px;
+            line-height: 2;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 2px solid #ffffff;
+            color: #cccccc;
+            font-family: monospace;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            gap: 15px;
+        }
+
+        .info-row .label {
+            white-space: nowrap;
+            color: #cccccc;
+        }
+
+        .info-row .value {
+            color: #ffffff;
+            text-align: right;
+            word-break: break-all;
+            flex: 1;
+        }
+
+        .main-text {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 25px 0;
+            line-height: 1.6;
+        }
+
+        .sub-text {
+            color: #aaaaaa;
+            font-size: 16px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .greetz-text {
+            color: #888888;
+            font-size: 13px;
+            margin: 25px 0;
+            border-top: 1px dashed #444;
+            border-bottom: 1px dashed #444;
+            padding: 15px 0;
+        }
+
+        .nigtraider-text {
+            color: #888888;
+            font-size: 13px;
+            margin: 25px 0;
+            border-top: 1px dashed #444;
+            border-bottom: 1px dashed #444;
+            padding: 15px 0;
+        }
+
+        .site-link {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-decoration: none;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .site-link:hover {
+            color: #aaaaaa;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background-color: #ffffff;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* MENÜDEN AÇILAN BİLGİ BÖLÜMLERİ */
+        html { scroll-behavior: smooth; }
+        .info-section {
+            width: 90%;
+            max-width: 650px;
+            box-sizing: border-box;
+            margin: 0 0 24px;
+            padding: 25px;
+            color: #eee;
+            background: rgba(10, 10, 10, .92);
+            border: 1px solid rgba(255,255,255,.2);
+            border-left: 3px solid #fff;
+            border-radius: 10px;
+            scroll-margin-top: 20px;
+            line-height: 1.7;
+        }
+        .info-section h2 {
+            margin: 0 0 12px;
+            color: #fff;
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+        .info-section p { color: #ccc; font-size: 14px; }
+        .source-link {
+            display: inline-block;
+            margin: 8px 8px 0 0;
+            padding: 9px 12px;
+            color: #fff;
+            border: 1px solid #777;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .source-link:hover { background: #222; border-color: #fff; }
+        .scroll-controls {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .scroll-controls button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #aaa;
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(0,0,0,.85);
+            font-size: 21px;
+            cursor: pointer;
+        }
+        .scroll-controls button:hover { background: #333; }
+        @media (max-width: 480px) {
+            .hacked-name { font-size: 36px; }
+            .info-section { padding: 19px; }
+            .scroll-controls { right: 10px; bottom: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- ÜST MENÜ BAŞLANGICI -->
+    <div class="top-header">
+        <!-- Üç çizgi ve Türk Hack Team Yazısı -->
+        <div class="menu-left" onclick="toggleMenu()">
+            <div class="hamburger">☰</div>
+            <div class="header-title">TÜRK HACK TEAM</div>
+        </div>
+
+        <!-- SAĞ ÜSTTEKİ PROFİL FOTOĞRAFI (SENİN LİNKİN) -->
+        <img src="https://i.hizliresim.com/jtmxwq2e.jpg" alt="Profil" class="header-profile">
+    </div>
+
+    <!-- AÇILIR MİROR MENÜSÜ -->
+    <nav id="mirror-menu" class="dropdown-menu" aria-label="Ana menü">
+        <a href="#filistin" onclick="closeMenu()">> Filistin'de İnsan Hakları</a>
+        <a href="#dijital-aktivizm" onclick="closeMenu()">> Dijital Aktivizm</a>
+        <a href="#etik-hackerlar" onclick="closeMenu()">> Etik Hackerlar</a>
+        <a href="#ozgurluk-savunuculari" onclick="closeMenu()">> Özgürlük Savunucuları</a>
+        <a href="#hak-ihlalleri" onclick="closeMenu()">> Hak İhlalleri</a>
+        <a href="#osint" onclick="closeMenu()">> OSINT ve Araştırma</a>
+        <a href="https://www.zone-h.org/" target="_blank" rel="noopener noreferrer">> Zone-H</a>
+        <a href="https://archive.org/" target="_blank" rel="noopener noreferrer">> Archive.org</a>
+    </nav>
+    <!-- ÜST MENÜ BİTİŞİ -->
+
+    <!-- ANA İÇERİK -->
+    <div class="hacker-box">
+
+        <div class="hacked-title">Hacked By</div>
+        <div class="target-domain" id="site-domain">Yükleniyor...</div>
+        <div class="hacked-name">nigtraider</div>
+
+        <!-- RENKLİ LOGO -->
+        <div class="team-logo-container">
+            <img src="https://i.hizliresim.com/eihagm6k.jpg" alt="Turk Hack Team" class="team-logo">
+        </div>
+
+        <!-- BİLGİ LİSTESİ -->
+        <div class="info-list">
+            <div class="info-row">
+                <span class="label">👤 Muhabir:</span> 
+                <span class="value">nigtraider</span>
+            </div>
+            <div class="info-row">
+                <span class="label">👁️ Toplam Rapor:</span> 
+                <span class="value">5</span>
+            </div>
+            <div class="info-row">
+                <span class="label">🕒 Tarih:</span> 
+                <span class="value" id="server-date">Yükleniyor...</span>
+            </div>
+            <div class="info-row">
+                <span class="label">🌐 Hedef URL:</span> 
+                <span class="value" id="target-url" style="font-size:11px;">Yükleniyor...</span>
+            </div>
+            <div class="info-row">
+                <span class="label">🖧 Sunucu IP:</span> 
+                <span class="value">122.14.44.198</span>
+            </div>
+            <div class="info-row">
+                <span class="label">📍 Konum:</span> 
+                <span class="value">CN</span>
+            </div>
+            <div class="info-row">
+                <span class="label">⚙️ Sunucu:</span> 
+                <span class="value">Apache</span>
+            </div>
+            <div class="info-row">
+                <span class="label">✅ Durum:</span> 
+                <span class="value" style="color:#fff;">COMPROMISED <div class="cursor" style="background-color:#00ff00;"></div></span>
+            </div>
+        </div>
+
+        <div class="main-text">istedigimiz  yerde istedigimiz zaman biz turk hack team'iz!</div>
+        <div class="sub-text">turk hack team tarafindan hacklendiniz</div>
+        <div class="sub-text" style="color:#fff; font-weight:bold; font-style:normal;">HACKED by NIGTRAIDER</div>
+
+        <div class="main-text" style="margin-top: 30px; font-size: 22px; letter-spacing:2px;">
+            FREE PALESTINE<br>
+            KAHROLSUN İSRAİL
+        </div>
+
+        <div class="nigtraider-text">Greetz: Boom / mami / TR777 / DEXTER</div>
+
+        <a href="http://www.turkhackteam.org" target="_blank" class="site-link">turkhackteam.org</a>
+
+    </div>
+
+    <!-- MENÜ İÇERİKLERİ: Menü başlıklarına dokununca ilgili bölüm açılır -->
+    <section class="info-section" id="filistin">
+        <h2>Filistin'de İnsan Hakları</h2>
+        <p>Filistin'de yaşanan insani krize, sivillerin korunmasına ve uluslararası insancıl hukuka ilişkin rapor ve açıklamaları inceleyin. Bu bölümde resmî kurumların yayımladığı kaynaklara yer verilmiştir.</p>
+        <a class="source-link" href="https://www.tihek.gov.tr/gazze/index.html" target="_blank" rel="noopener noreferrer">TİHEK – Filistin ve Gazze Raporu</a>
+        <a class="source-link" href="https://www.tihek.gov.tr/bir-soykirimin-anatomisi-raporu-a-hrc-55-73-gayri-resm-turkce-tercumesi" target="_blank" rel="noopener noreferrer">Bir Soykırımın Anatomisi – Türkçe</a>
+    </section>
+
+    <section class="info-section" id="dijital-aktivizm">
+        <h2>Dijital Aktivizm</h2>
+        <p>Dijital aktivizm; ifade özgürlüğü, mahremiyet, bilgiye erişim ve çevrimiçi haklar için teknolojinin barışçıl ve hukuka uygun biçimde kullanılmasını kapsar. Çevrimiçi kampanyalara katılırken bilgileri doğrulayın, kişisel verileri koruyun ve hedef göstermeden kaçının.</p>
+        <a class="source-link" href="https://www.eff.org/about" target="_blank" rel="noopener noreferrer">Electronic Frontier Foundation</a>
+        <a class="source-link" href="https://www.accessnow.org/about-us/" target="_blank" rel="noopener noreferrer">Access Now – Dijital Haklar</a>
+    </section>
+
+    <section class="info-section" id="etik-hackerlar">
+        <h2>Etik Hackerlar</h2>
+        <p>Etik güvenlik araştırmacıları, yalnızca izin verilen sistemlerde test yapar; buldukları açıkları sorumlu bildirim süreçleriyle ilgili kuruma iletir. İzinsiz erişim, veri değiştirme veya hizmet kesintisi bu yaklaşımın parçası değildir.</p>
+        <a class="source-link" href="https://www.hackerone.com/" target="_blank" rel="noopener noreferrer">HackerOne – Güvenlik Araştırmaları</a>
+        <a class="source-link" href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">CISA – Siber Güvenlik Rehberleri</a>
+    </section>
+
+    <section class="info-section" id="ozgurluk-savunuculari">
+        <h2>Özgürlük Savunucuları</h2>
+        <p>İnternet özgürlüğü ve bilgiye erişim alanında iz bırakan isimlerden Aaron Swartz, açık ve özgür internet için yürüttüğü çalışmalarla tanınır. Bu bölüm, dijital haklar tarihini ve savunucularının çalışmalarını tanımak içindir.</p>
+        <a class="source-link" href="https://www.internethalloffame.org/inductee/aaron-swartz/" target="_blank" rel="noopener noreferrer">Aaron Swartz – Internet Hall of Fame</a>
+        <a class="source-link" href="https://www.accessnow.org/about-us/" target="_blank" rel="noopener noreferrer">Access Now</a>
+    </section>
+
+    <section class="info-section" id="hak-ihlalleri">
+        <h2>Hak İhlalleri</h2>
+        <p>Basın ve ifade özgürlüğü, ayrımcılık yasağı, mahremiyet ve sivillerin korunması gibi konulardaki gelişmeleri güvenilir kaynaklardan takip edin. İddiaları paylaşmadan önce birden fazla kaynaktan doğrulayın.</p>
+        <a class="source-link" href="https://www.tihek.gov.tr/kategori/pages/Tematik-Raporlar" target="_blank" rel="noopener noreferrer">TİHEK – Tematik Raporlar</a>
+        <a class="source-link" href="https://www.amnesty.org/en/" target="_blank" rel="noopener noreferrer">Amnesty International</a>
+    </section>
+
+    <section class="info-section" id="osint">
+        <h2>OSINT ve Araştırma</h2>
+        <p>OSINT, herkese açık kaynaklardan bilgi toplama ve doğrulama yöntemidir. Araştırmalarda yalnızca yasal erişime açık verileri kullanın; kişilerin özel hayatını, hesaplarını veya konumlarını hedef almayın.</p>
+        <a class="source-link" href="https://www.bellingcat.com/" target="_blank" rel="noopener noreferrer">Bellingcat – Açık Kaynak Araştırmaları</a>
+        <a class="source-link" href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework</a>
+    </section>
+
+    <div class="scroll-controls" aria-label="Sayfa kaydırma kontrolleri">
+        <button type="button" onclick="scrollPage(-1)" aria-label="Yukarı kaydır" title="Yukarı">↑</button>
+        <button type="button" onclick="scrollPage(1)" aria-label="Aşağı kaydır" title="Aşağı">↓</button>
+    </div>
+
+    <!-- JAVASCRIPT KODLARI -->
+    <script>
+        // 1. MENÜ AÇMA/KAPAMA
+        function toggleMenu() {
+            var menu = document.getElementById("mirror-menu");
+            menu.classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("mirror-menu").classList.remove("active");
+        }
+
+        function scrollPage(direction) {
+            window.scrollBy({
+                top: direction * Math.max(300, window.innerHeight * 0.75),
+                behavior: "smooth"
+            });
+        }
+
+        // 2. Otomatik URL ve Tarih
+        var currentUrl = window.location.href;
+        document.getElementById('target-url').innerText = currentUrl;
+
+        var currentDomain = window.location.hostname;
+        if(currentDomain === "localhost" || currentDomain === "127.0.0.1") {
+            document.getElementById('site-domain').innerText = "LOCALHOST (TEST)";
+        } else {
+            document.getElementById('site-domain').innerText = currentDomain;
+        }
+
+        var now = new Date();
+        var dateString = now.toLocaleDateString('tr-TR') + " " + now.toLocaleTimeString('tr-TR');
+        document.getElementById('server-date').innerText = dateString;
+
+        // 3. Matrix (Tuval) Efekti
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+{}[]|';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#888'; 
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+    </script>
+</body>
+</html>
